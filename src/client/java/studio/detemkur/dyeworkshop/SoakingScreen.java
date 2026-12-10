@@ -9,7 +9,9 @@ final class SoakingScreen extends AbstractContainerScreen<SoakingMenu> {
     SoakingScreen(SoakingMenu menu,Inventory inventory,Component title) {
         super(menu,inventory,title,176,192);inventoryLabelY=84;
     }
-    @Override public void extractBackground(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta) {
+    @Override public void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX=graphics.mouseX(), mouseY=graphics.mouseY();
+        float delta=graphics.partialTicks();
         graphics.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff393841);
         graphics.fill(leftPos+2,topPos+2,leftPos+imageWidth-2,topPos+imageHeight-2,0xffd2c4ac);
         for (var slot:menu.slots) {
@@ -18,8 +20,10 @@ final class SoakingScreen extends AbstractContainerScreen<SoakingMenu> {
         }
         graphics.text(font,Component.translatable("dyeworkshop.instructions"),leftPos+8,topPos+28,0xff463b30,false);
         graphics.text(font,Component.translatable("dyeworkshop.dry_hint"),leftPos+8,topPos+73,0xff463b30,false);
+        super.extractContents(graphics);
     }
-    @Override protected void extractLabels(GuiGraphicsExtractor graphics,int mouseX,int mouseY) {
+    @Override protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX=graphics.mouseX(), mouseY=graphics.mouseY();
         graphics.text(font,title,titleLabelX,titleLabelY,0xff30251c,false);
         graphics.text(font,playerInventoryTitle,inventoryLabelX,inventoryLabelY,0xff30251c,false);
     }

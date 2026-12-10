@@ -39,7 +39,7 @@ public final class DryingRackEntity extends BlockEntity {
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output); ContainerHelper.saveAllItems(output,items); output.putInt("drying_ticks",ticks);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         var output=TagValueOutput.createWithContext(ProblemReporter.DISCARDING,registries);
         saveAdditional(output);return output.buildResult();
     }

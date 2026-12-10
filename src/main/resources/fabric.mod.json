@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dyeworkshop",
-  "version": "${version}",
+  "version": "1.0.1+26.4",
   "name": "Dye Workshop",
   "description": "Soak armor in a dye cauldron and hang it on a drying rack to finish coloring it.",
   "authors": [
@@ -22,9 +22,9 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
     "java": ">=25",
-    "fabric-api": ">=0.163.0+26.3"
+    "fabric-api": ">=0.169.3"
   }
 }

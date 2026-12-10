@@ -17,14 +17,14 @@ public final class SoakingMenu extends AbstractContainerMenu {
     public SoakingMenu(int id,Inventory inventory) { this(id,inventory,ContainerLevelAccess.NULL); }
     public SoakingMenu(int id,Inventory inventory,ContainerLevelAccess access) {
         super(DyeWorkshop.MENU,id);this.access=access;
-        addSlot(new Slot(output,0,142,48) {
+        addSlot(new Slot(output,0,142,48, Slot.Section.RESULT) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
             @Override public boolean isFake() { return true; }
             @Override public void onTake(Player player,ItemStack stack) { consume(player); }
         });
         for (int i=0;i<3;i++) {
             final int ingredient=i;
-            addSlot(new Slot(input,i,22+i*34,48) {
+            addSlot(new Slot(input,i,22+i*34,48, Slot.Section.INPUT) {
                 @Override public boolean mayPlace(ItemStack stack) {
                     return switch(ingredient) {
                         case 0 -> DyeWorkshop.armor(stack);

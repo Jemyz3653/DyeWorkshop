@@ -1,5 +1,6 @@
 package studio.detemkur.dyeworkshop;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import java.util.*;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -35,7 +36,7 @@ public final class DyeWorkshop implements ModInitializer {
     private static Block register(String path, boolean rack) {
         var key=ResourceKey.create(Registries.BLOCK,id(path));
         var block=Registry.register(BuiltInRegistries.BLOCK,key,new WorkshopBlock(rack,
-            BlockBehaviour.Properties.of().setId(key).strength(1.5F).sound(rack ? SoundType.WOOD : SoundType.METAL).noOcclusion()));
+            BlockBehaviour.Properties.of().setId(key).strength(1.5F).sound(rack ? BlockSoundSets.WOOD : BlockSoundSets.METAL).noOcclusion()));
         var itemKey=ResourceKey.create(Registries.ITEM,id(path));
         var item=Registry.register(BuiltInRegistries.ITEM,itemKey,new BlockItem(block,new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
@@ -56,7 +57,7 @@ public final class DyeWorkshop implements ModInitializer {
     public static ItemStack soak(ItemStack armor, DyeColor color) {
         var result=armor.copyWithCount(1);
         var data=result.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-        data.putInt(PENDING,color.getTextureDiffuseColor() & 0xffffff);
+        data.putInt(PENDING,net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(color) & 0xffffff);
         result.set(DataComponents.CUSTOM_DATA,CustomData.of(data));
         return result;
     }

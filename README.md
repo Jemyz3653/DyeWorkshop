@@ -1,3 +1,11 @@
+## Minecraft 26.4 — 1.0.1+26.4
+
+Updates soaking slots and screens, drying rack renderer registration, and synchronization.
+
+Requires Java 25, Fabric Loader 0.20.1+, and Fabric API 0.169.3+26.4 for Minecraft 26.4.
+
+[Download the 26.4 JAR](releases/dyeworkshop-1.0.1+26.4.jar?raw=true).
+
 # Dye Workshop 1.0.0
 
 Soak armor in a dye cauldron, then hang it on a drying rack.
